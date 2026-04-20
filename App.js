@@ -1,17 +1,18 @@
 import React, { useState } from 'react';
 
 function App() {
-  // 1. Criar os estados para armazenar os dados
+  // Estados para armazenar os valores dos inputs
   const [email, setEmail] = useState('');
-  const [senha, setSenha] = useState('');
+  const [password, setPassword] = useState('');
+  // Estado para a mensagem da label
   const [mensagem, setMensagem] = useState('');
 
-  // 2. Criar a função que valida o clique do botão
-  const validarAcesso = () => {
-    const emailEsperado = "eduardo.lino@pucpr.br";
-    const senhaEsperada = "123456";
+  // Função para validar o login
+  const handleLogin = () => {
+    const emailCorreto = "eduardo.lino@pucpr.br";
+    const senhaCorreta = "123456";
 
-    if (email === emailEsperado && senha === senhaEsperada) {
+    if (email === emailCorreto && password === senhaCorreta) {
       setMensagem("Acessado com sucesso!");
     } else {
       setMensagem("Usuário ou senha incorretos!");
@@ -19,34 +20,34 @@ function App() {
   };
 
   return (
-    <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '10px', width: '300px' }}>
-      <h1 style={{ margin: '0 0 10px 0' }}>Login</h1>
+    <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
+      <h1>Login</h1>
       
-      {/* Input de E-mail */}
-      <input 
-        type="email" 
-        placeholder="E-mail"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
+      <div style={{ marginBottom: '10px' }}>
+        <input 
+          type="email" 
+          placeholder="E-mail"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+      </div>
 
-      {/* Input de Senha */}
-      <input 
-        type="password" 
-        placeholder="Senha"
-        value={senha}
-        onChange={(e) => setSenha(e.target.value)}
-      />
+      <div style={{ marginBottom: '10px' }}>
+        <input 
+          type="password" 
+          placeholder="Senha"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+      </div>
 
-      {/* Botão de Ação */}
-      <button onClick={validarAcesso} style={{ width: 'fit-content' }}>
+      <button onClick={handleLogin}>
         Acessar
       </button>
 
-      {/* Label de Resultado */}
-      <label style={{ marginTop: '20px', fontWeight: 'bold', fontSize: '1.2rem' }}>
-        {mensagem}
-      </label>
+      <div style={{ marginTop: '20px' }}>
+        <label><strong>{mensagem}</strong></label>
+      </div>
     </div>
   );
 }
